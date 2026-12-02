@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DISCLAIMER :
  *
@@ -11,6 +12,8 @@
  * @copyright 2018 Smile
  * @license   Open Software License ("OSL") v. 3.0
  */
+
+declare(strict_types=1);
 
 namespace Smile\ElasticsuiteRetailer\Helper;
 
@@ -27,26 +30,20 @@ class Configuration extends AbstractConfiguration
 {
     /**
      * Location of Elasticsuite retailer settings configuration.
-     *
-     * @var string
      */
-    const CONFIG_XML_PREFIX = 'smile_elasticsuite_retailer/retailer_settings';
+    public const CONFIG_XML_PREFIX = 'smile_elasticsuite_retailer/retailer_settings';
 
     /**
      * Location of Elasticsuite retailer field indexed configuration.
-     *
-     * @var string
      */
-    const FIELD_INDEXED_XML_PREFIX = 'smile_elasticsuite_retailer/retailer_field_index';
+    public const FIELD_INDEXED_XML_PREFIX = 'smile_elasticsuite_retailer/retailer_field_index';
 
     /**
      * Retrieve a configuration value by its key
      *
      * @param string $key The configuration key
-     *
-     * @return mixed
      */
-    public function getConfigValue($key)
+    public function getConfigValue(string $key): mixed
     {
         return $this->scopeConfig->getValue(self::CONFIG_XML_PREFIX . "/" . $key);
     }
@@ -55,10 +52,8 @@ class Configuration extends AbstractConfiguration
      * Retrieve if field is indexed
      *
      * @param string $field The field
-     *
-     * @return mixed
      */
-    public function isIndexed($field)
+    public function isIndexed(string $field): mixed
     {
         return $this->scopeConfig->getValue(self::FIELD_INDEXED_XML_PREFIX . "/" . $field);
     }

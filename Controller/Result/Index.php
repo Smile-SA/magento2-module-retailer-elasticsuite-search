@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DISCLAIMER
  * Do not edit or add to this file if you wish to upgrade Smile Elastic Suite to newer
@@ -10,7 +11,16 @@
  * @copyright 2018 Smile
  * @license   Open Software License ("OSL") v. 3.0
  */
+
+declare(strict_types=1);
+
 namespace Smile\ElasticsuiteRetailer\Controller\Result;
+
+use Magento\Framework\App\Action\Action;
+use Magento\Framework\App\Action\Context;
+use Magento\Framework\App\Action\HttpGetActionInterface;
+use Magento\Framework\View\Result\Page;
+use Magento\Framework\View\Result\PageFactory;
 
 /**
  * Retailer results.
@@ -21,14 +31,12 @@ namespace Smile\ElasticsuiteRetailer\Controller\Result;
  * @package  Smile\ElasticsuiteRetailer
  * @author   Fanny DECLERCK <fadec@smile.fr>
  */
-class Index extends \Magento\Framework\App\Action\Action
+class Index extends Action implements HttpGetActionInterface
 {
     /**
      * Page Factory
-     *
-     * @var \Magento\Framework\View\Result\PageFactory
      */
-    protected $resultPageFactory;
+    protected PageFactory $resultPageFactory;
 
     /**
      * Index constructor.
@@ -37,8 +45,8 @@ class Index extends \Magento\Framework\App\Action\Action
      * @param \Magento\Framework\View\Result\PageFactory $pageFactory Page factory.
      */
     public function __construct(
-        \Magento\Framework\App\Action\Context $context,
-        \Magento\Framework\View\Result\PageFactory $pageFactory
+        Context $context,
+        PageFactory $pageFactory
     ) {
         parent::__construct($context);
 
@@ -47,10 +55,8 @@ class Index extends \Magento\Framework\App\Action\Action
 
     /**
      * Execute the action
-     *
-     * @return \Magento\Framework\View\Result\Page
      */
-    public function execute()
+    public function execute(): Page
     {
         $resultPage = $this->resultPageFactory->create();
 

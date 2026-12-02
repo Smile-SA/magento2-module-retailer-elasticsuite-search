@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DISCLAIMER
  * Do not edit or add to this file if you wish to upgrade Smile Elastic Suite to newer
@@ -10,11 +11,15 @@
  * @copyright 2018 Smile
  * @license   Open Software License ("OSL") v. 3.0
  */
+
+declare(strict_types=1);
+
 namespace Smile\ElasticsuiteRetailer\Plugin\Indexer\Save;
 
+use Magento\Framework\EntityManager\EntityManager;
 use Magento\Framework\Indexer\IndexerRegistry;
 use Smile\ElasticsuiteRetailer\Model\Indexer\Fulltext;
-use Magento\Framework\EntityManager\EntityManager;
+use Smile\Retailer\Api\Data\RetailerInterface;
 
 /**
  * Plugin that proceed retailer reindex in ES after save
@@ -26,34 +31,24 @@ use Magento\Framework\EntityManager\EntityManager;
 class ReindexAfterSave
 {
     /**
-     * @var \Magento\Framework\Indexer\IndexerRegistry
-     */
-    private $indexerRegistry;
-
-    /**
      * ReindexAfterSave constructor.
      *
      * @param IndexerRegistry $indexerRegistry The indexer registry
      */
-    public function __construct(IndexerRegistry $indexerRegistry)
+    public function __construct(private IndexerRegistry $indexerRegistry)
     {
-        $this->indexerRegistry = $indexerRegistry;
     }
 
     /**
      * Reindex retailer's data into search engine after saving
      *
-     * @param EntityManager $subject The retailer being reindexed
-     * @param EntityManager $result  The parent function we are plugged on
-     *
-     * @return EntityManager
+     * @param EntityManager $subject The entity manager
+     * @param object        $result  The saved entity
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function afterSave(
-        EntityManager $subject,
-        $result
-    ) {
-        if ($result instanceof \Smile\Retailer\Api\Data\RetailerInterface) {
+    public function afterSave(EntityManager $subject, object $result): object
+    {
+        if ($result instanceof RetailerInterface) {
             if ($result->getIsActive()) {
                 $retailerIndexer = $this->indexerRegistry->get(Fulltext::INDEXER_ID);
                 $retailerIndexer->reindexRow($result->getId());
